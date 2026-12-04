@@ -31,8 +31,8 @@ if($fort==false){
     exit;
 }
 if($action=="addcourt"){
-    $cn=$_POST['court_name'];
-    $sp=$_POST['sport'];
+    $cn=str_replace("'","''",$_POST['court_name']);
+    $sp=str_replace("'","''",$_POST['sport']);
     $rate=$_POST['rate'];
     $targetfilepath="";
     if($_FILES['img']['name']!=""){
@@ -44,7 +44,7 @@ if($action=="addcourt"){
         if(in_array(strtolower($filetype),$allowfile)){
             $finalfolder=move_uploaded_file($_FILES['img']['tmp_name'],$path);
             if($finalfolder){
-                $targetfilepath=$path;
+                $targetfilepath=str_replace("'","''",$path);
             }
         }
     }
@@ -101,7 +101,7 @@ if($action=="addphotos"){
             if(in_array(strtolower($filetype),$allowfile)){
                 $finalfolder=move_uploaded_file($_FILES[$field]['tmp_name'],$path);
                 if($finalfolder){
-                    $targetfilepath=$path;
+                    $targetfilepath=str_replace("'","''",$path);
                 }
             }
         }
@@ -122,8 +122,8 @@ if($action=="delphoto"){
     die(print_r(sqlsrv_errors(),true));
 }
 if($action=="addplay"){
-    $t=$_POST['title'];
-    $d=$_POST['desc'];
+    $t=str_replace("'","''",$_POST['title']);
+    $d=str_replace("'","''",$_POST['desc']);
     $pd=$_POST['play_date'];
     $pt=$_POST['play_time'];
     $cap=$_POST['capacity'];
@@ -138,7 +138,7 @@ if($action=="addplay"){
         if(in_array(strtolower($filetype),$allowfile)){
             $finalfolder=move_uploaded_file($_FILES['img']['tmp_name'],$path);
             if($finalfolder){
-                $targetfilepath=$path;
+                $targetfilepath=str_replace("'","''",$path);
             }
         }
     }
@@ -163,7 +163,7 @@ if($action=="block"){
     $bd=$_POST['block_date'];
     $from=$_POST['from_hour'];
     $to=$_POST['to_hour'];
-    $reason=$_POST['reason'];
+    $reason=str_replace("'","''",$_POST['reason']);
     $h=$from;
     while($h<=$to){
         $sql="INSERT INTO BLOCKED(court_id,block_date,slot_hour,reason) VALUES('$cid','$bd','$h','$reason')";

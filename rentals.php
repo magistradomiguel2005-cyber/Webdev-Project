@@ -16,7 +16,7 @@ if($_SESSION==false){
 $uid=$_SESSION['uid'];
 $sql="SELECT c.court_id,c.court_name,c.sport,c.rate,c.image,f.fort_id,f.fort_name,f.location FROM COURTS c JOIN FORTS f ON c.fort_id=f.fort_id WHERE (SELECT COUNT(*) FROM FORT_CLOSED WHERE FORT_CLOSED.fort_id=f.fort_id)=0";
 if($_POST==true){
-    $q=$_POST['q'];
+    $q=str_replace("'","''",$_POST['q']);
     $sql=$sql." AND (c.court_name='$q' OR f.location='$q' OR f.fort_name='$q')";
 }
 $courts=sqlsrv_query($conn,$sql);

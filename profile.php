@@ -19,11 +19,11 @@ if($_POST==true){
     $action=$_POST['action'];
 }
 if($action=="save"){
-    $name=$_POST['name'];
-    $contact=$_POST['contact'];
-    $skill=$_POST['skill'];
-    $bio=$_POST['bio'];
-    $avatar=$_POST['old_avatar'];
+    $name=str_replace("'","''",$_POST['name']);
+    $contact=str_replace("'","''",$_POST['contact']);
+    $skill=str_replace("'","''",$_POST['skill']);
+    $bio=str_replace("'","''",$_POST['bio']);
+    $avatar=str_replace("'","''",$_POST['old_avatar']);
 $targetfilepath="";
 if($_FILES['img']['name']!=""){
     $destination="uploads/";
@@ -34,7 +34,7 @@ if($_FILES['img']['name']!=""){
     if(in_array(strtolower($filetype),$allowfile)){
         $finalfolder=move_uploaded_file($_FILES['img']['tmp_name'],$path);
         if($finalfolder){
-            $targetfilepath=$path;
+            $targetfilepath=str_replace("'","''",$path);
         }
     }
 }

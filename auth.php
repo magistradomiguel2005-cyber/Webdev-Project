@@ -11,7 +11,7 @@ if($conn==false)
 die(print_r(sqlsrv_errors(),true));
 $action=$_POST['action'];
 if($action=="login"){
-    $email=$_POST['email'];
+    $email=str_replace("'","''",$_POST['email']);
     $pwd=$_POST['pwd'];
     $sql="SELECT user_id,role FROM USERS WHERE email='$email'";
     $result=sqlsrv_query($conn,$sql);
@@ -34,10 +34,10 @@ if($action=="login"){
     }
 }
 if($action=="signup"){
-    $name=$_POST['name'];
-    $email=$_POST['email'];
-    $contact=$_POST['contact'];
-    $pwd=$_POST['pwd'];
+    $name=str_replace("'","''",$_POST['name']);
+    $email=str_replace("'","''",$_POST['email']);
+    $contact=str_replace("'","''",$_POST['contact']);
+    $pwd=str_replace("'","''",$_POST['pwd']);
     $bday=$_POST['bday'];
     $role=$_POST['role'];
     $sql="SELECT user_id FROM USERS WHERE email='$email'";
@@ -69,8 +69,8 @@ if($action=="signup"){
     }
 }
 if($action=="forgot"){
-    $email=$_POST['email'];
-    $pwd=$_POST['pwd'];
+    $email=str_replace("'","''",$_POST['email']);
+    $pwd=str_replace("'","''",$_POST['pwd']);
     $sql="SELECT user_id FROM USERS WHERE email='$email'";
     $result=sqlsrv_query($conn,$sql);
     if($result==false)

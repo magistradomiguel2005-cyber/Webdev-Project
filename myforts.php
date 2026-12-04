@@ -25,9 +25,9 @@ if($_POST==true){
     $view=$_POST['view'];
 }
 if($action=="save"){
-    $fname=$_POST['fort_name'];
-    $location=$_POST['location'];
-    $desc=$_POST['desc'];
+    $fname=str_replace("'","''",$_POST['fort_name']);
+    $location=str_replace("'","''",$_POST['location']);
+    $desc=str_replace("'","''",$_POST['desc']);
     $p1="";
     $p2="";
     $p3="";
@@ -44,7 +44,7 @@ if($action=="save"){
             if(in_array(strtolower($filetype),$allowfile)){
                 $finalfolder=move_uploaded_file($_FILES[$field]['tmp_name'],$path);
                 if($finalfolder){
-                    $targetfilepath=$path;
+                    $targetfilepath=str_replace("'","''",$path);
                 }
             }
         }
