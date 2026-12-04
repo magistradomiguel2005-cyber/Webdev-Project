@@ -87,6 +87,42 @@ if($action=="openfort"){
     if($result==false)
     die(print_r(sqlsrv_errors(),true));
 }
+if($action=="delfort"){
+    $sql="DELETE FROM BOOKINGS WHERE court_id IN (SELECT court_id FROM COURTS WHERE fort_id='$fid')";
+    $result=sqlsrv_query($conn,$sql);
+    if($result==false)
+    die(print_r(sqlsrv_errors(),true));
+    $sql="DELETE FROM BLOCKED WHERE court_id IN (SELECT court_id FROM COURTS WHERE fort_id='$fid')";
+    $result=sqlsrv_query($conn,$sql);
+    if($result==false)
+    die(print_r(sqlsrv_errors(),true));
+    $sql="DELETE FROM COURTS WHERE fort_id='$fid'";
+    $result=sqlsrv_query($conn,$sql);
+    if($result==false)
+    die(print_r(sqlsrv_errors(),true));
+    $sql="DELETE FROM ROSTER WHERE play_id IN (SELECT play_id FROM OPENPLAYS WHERE fort_id='$fid')";
+    $result=sqlsrv_query($conn,$sql);
+    if($result==false)
+    die(print_r(sqlsrv_errors(),true));
+    $sql="DELETE FROM OPENPLAYS WHERE fort_id='$fid'";
+    $result=sqlsrv_query($conn,$sql);
+    if($result==false)
+    die(print_r(sqlsrv_errors(),true));
+    $sql="DELETE FROM FORT_PHOTOS WHERE fort_id='$fid'";
+    $result=sqlsrv_query($conn,$sql);
+    if($result==false)
+    die(print_r(sqlsrv_errors(),true));
+    $sql="DELETE FROM FORT_CLOSED WHERE fort_id='$fid'";
+    $result=sqlsrv_query($conn,$sql);
+    if($result==false)
+    die(print_r(sqlsrv_errors(),true));
+    $sql="DELETE FROM FORTS WHERE fort_id='$fid' AND owner_id='$uid'";
+    $result=sqlsrv_query($conn,$sql);
+    if($result==false)
+    die(print_r(sqlsrv_errors(),true));
+    header("Location: myforts.php");
+    exit;
+}
 if($action=="addphotos"){
     $i=1;
     while($i<=3){
@@ -281,6 +317,20 @@ $avatar=$me['avatar'];
         <button type="submit" class="btn-wf border-0"><?php if($cl['c']>0){ echo "Reopen Fort"; } else { echo "Close Fort"; } ?></button>
       </form></div>
     </div></div></div>
+  </div></div>
+
+  <div class="card mb-4"><div class="card-body"><div class="row align-items-center g-3">
+    <div class="col-12 col-md-7">
+      <h4 class="panel-title mb-1">Remove Fort</h4>
+      <p class="mb-0 text-secondary">Permanently deletes this fort with all its courts, bookings, open plays and photos. This cannot be undone.</p>
+    </div>
+    <div class="col-12 col-md-5">
+      <form action="manage.php" method="POST" class="confirm-form">
+        <input type="hidden" name="action" value="delfort">
+        <input type="hidden" name="fort_id" value="<?php echo $fid; ?>">
+        <button type="submit" class="btn-wf btn-wf-light border-0">Remove Fort</button>
+      </form>
+    </div>
   </div></div>
 
   <div class="card mb-4"><div class="card-body">
