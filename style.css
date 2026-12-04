@@ -1,5 +1,5 @@
 :root{--dark:#2a1410;--mocha:#E43D12;--brown:#D6536D;--pink:#FFA2B6;--gold:#EFB11D;--ink:#2a1410;--mute:#a87b72}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overscroll-behavior:none;background:#E43D12}
 body{font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);background-color:#EBE9E1;background-image:radial-gradient(#dedacd 2px,transparent 2px);background-size:30px 30px;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1 0 auto;animation:fadeUp .6s ease both}
 .wf-nav{position:sticky;top:0;z-index:1000;padding:14px 28px;background:linear-gradient(90deg,var(--mocha),var(--brown));border-bottom:3px solid var(--gold);box-shadow:0 6px 18px rgba(0,0,0,.25)}
